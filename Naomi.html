@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheer up, Naomi/Priscilla 💖</title><style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #5a0033;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 90%;
+        width: 400px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 2;
+    }
+
+    button {
+        margin: 10px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 20px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .yes { background-color: #ff4d6d; color: white; }
+    .no { background-color: #ddd; }
+
+    /* Mail popup */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 5;
+    }
+
+    .mail {
+        background: white;
+        width: 300px;
+        padding: 20px;
+        border-radius: 15px;
+        transform: scale(0.5);
+        opacity: 0;
+        transition: all 0.4s ease;
+    }
+
+    .mail.show {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    .close-btn {
+        margin-top: 10px;
+        background: #ff4d6d;
+        color: white;
+    }
+
+    /* Floating hearts */
+    .floating-heart {
+        position: absolute;
+        bottom: -50px;
+        font-size: 24px;
+        animation: rise 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes rise {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-110vh); opacity: 0; }
+    }
+</style>
+
+</head>
+<body><div class="card" id="card">
+    <h1>Hey you 💕</h1>
+    <p>Wanna know why you need to cheer up?</p><button class="yes" id="yesBtn">Yes 💖</button>
+<button class="no" id="noBtn">No 🙃</button>
+
+</div><!-- Mail popup --><div class="overlay" id="overlay">
+    <div class="mail" id="mailBox">
+        <h2>💌 A message for you</h2>
+        <p>
+            Hey Naomi 💕<br><br>
+            I know things can feel really heavy sometimes, and it's okay to feel that way.
+            You don’t have to carry everything alone.
+            <br><br>
+            Just remember, you matter a lot, and your smile really does make things brighter.
+            Even if today isn’t great, it doesn’t mean tomorrow won’t be better.
+            <br><br>
+            I’m here for you, always. You can talk to me about anything, okay? 🫶🏻
+        </p>
+        <button class="close-btn" onclick="closeMail()">Close</button>
+    </div>
+</div><script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const card = document.getElementById("card");
+
+    yesBtn.addEventListener("click", () => {
+        card.innerHTML = `
+            <h1>Why you wouldn’t regret it 🥹🙏</h1>
+            <ul style="text-align:left;">
+                <li>• Being happy is the best</li>
+                <li>• You have a bright smile</li>
+                <li>• Being positive is awesome</li>
+                <li>• Not being sad is good for you</li>
+                <li>• It's ok not to be ok!</li>
+                <li>• Everyone has their own problems and why, like you!</li>
+                <li>• I wanna help you cheer up!</li>
+                <li>• Most of all, I wanna know what's wrong and why you are sad 🫶🏻</li>
+            </ul>
+            <p style="margin-top:15px; font-weight:bold;">
+                Please tell me what's wrong, Naomi!
+            </p>
+            <button class="yes" onclick="openMail()">A message for you, from me! 💌</button>
+        `;
+    });
+
+    noBtn.addEventListener("click", () => {
+        alert("That button doesn’t work 😓 Try again...");
+    });
+
+    function openMail() {
+        const overlay = document.getElementById("overlay");
+        const mail = document.getElementById("mailBox");
+        overlay.style.display = "flex";
+        setTimeout(() => mail.classList.add("show"), 50);
+    }
+
+    function closeMail() {
+        const overlay = document.getElementById("overlay");
+        const mail = document.getElementById("mailBox");
+        mail.classList.remove("show");
+        setTimeout(() => overlay.style.display = "none", 300);
+    }
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }, 400);
+</script></body>
+</html>
